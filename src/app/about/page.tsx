@@ -25,7 +25,7 @@ const NAV_SECTIONS = [
     { id: "features", label: "Features" },
     { id: "tech", label: "Technology" },
     { id: "usage", label: "How to Use" },
-    { id: "author", label: "Authors" },
+    // { id: "author", label: "Authors" },
 ];
 
 const FEATURES = [
@@ -268,7 +268,7 @@ export default function AboutPage() {
                 </section>
 
                 {/* ── AUTHORS ─────────────────────────────────────────────── */}
-                <section id="author" className="scroll-mt-28">
+                <section id="author" className="scroll-mt-28 hidden">
                     <div className="mb-8">
                         <h2 className="text-3xl font-bold text-slate-800 mb-2">Authors</h2>
                         <p className="text-slate-500">The team behind the project.</p>
