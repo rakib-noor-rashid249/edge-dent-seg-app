@@ -6,7 +6,11 @@ import { isWebGPUSupported } from "../utils/gpu_check";
 import defaultClasses from "../utils/yolo_classes.json";
 import { assetPath } from "../lib/utils";
 
-const input_shape = [1, 3, 640, 640];
+export const HIGH_ACCURACY_MODEL = "yolo11n_1024";
+export const HIGH_SPEED_MODEL = "yolo11n_640";
+export const DEFAULT_INPUT_SIZE = 640;
+export const HIGH_ACCURACY_INPUT_SIZE = 1024;
+
 const iou_threshold = 0.25;
 const score_threshold = 0.55;
 
@@ -22,7 +26,7 @@ export function useYoloModel() {
   const [isModelLoaded, setIsModelLoaded] = useState<boolean>(false);
   const [warmUpTime, setWarmUpTime] = useState<string>("0");
   const [device, setDevice] = useState<string>(isWebGPUSupported() ? "webgpu" : "wasm");
-  const [modelName, setModelName] = useState<string>("fft-11-n-best");
+  const [modelName, setModelName] = useState<string>(HIGH_SPEED_MODEL);
   const [modelStatus, setModelStatus] = useState<string>("Loading model...");
 
   // Web Worker — sole owner of the ONNX session
@@ -35,7 +39,16 @@ export function useYoloModel() {
     return customModel ? customModel.classes : defaultClasses;
   })();
 
+  // Automatically match input resolution to the selected model
+  const inputSize =
+    modelName === HIGH_ACCURACY_MODEL ? HIGH_ACCURACY_INPUT_SIZE : DEFAULT_INPUT_SIZE;
+  const input_shape = [1, 3, inputSize, inputSize];
+
   const config = { input_shape, iou_threshold, score_threshold, classes: activeClasses };
+  const configRef = useRef(config);
+  useEffect(() => {
+    configRef.current = config;
+  });
 
   // Track whether a load is already in-flight
   const loadingRef = useRef<boolean>(false);
@@ -145,7 +158,9 @@ export function useYoloModel() {
     setDevice,
     modelName,
     setModelName,
+    inputSize,
     config,
+    configRef,
     loadModel,
     addCustomModel,
     activeClasses,
