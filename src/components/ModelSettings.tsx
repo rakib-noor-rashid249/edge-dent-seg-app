@@ -4,6 +4,7 @@ import { CustomModel } from "../utils/types";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { HIGH_ACCURACY_MODEL, HIGH_SPEED_MODEL } from "@/hooks/useYoloModel";
 
 interface ModelSettingsProps {
     device: string;
@@ -53,8 +54,8 @@ export default function ModelSettings({
                             <SelectValue placeholder="Select Model" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="fft-11-n-best">ESN-11n (High Speed)</SelectItem>
-                            <SelectItem value="fft-11-s-best">ESN-11s (High Accuracy)</SelectItem>
+                            <SelectItem value={HIGH_SPEED_MODEL}>ESN-11n (High Speed)</SelectItem>
+                            <SelectItem value={HIGH_ACCURACY_MODEL}>ESN-11s (High Accuracy)</SelectItem>
                             {customModels.map((model, index) => (
                                 <SelectItem key={index} value={model.url}>
                                     {model.name}

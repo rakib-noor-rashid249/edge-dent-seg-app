@@ -12,9 +12,10 @@ import {
 } from "@/components/ui/select";
 import { useMediaDisplay } from "./MediaDisplayContext";
 import AddModelDialog from "../AddModelDialog";
+import { HIGH_ACCURACY_MODEL, HIGH_SPEED_MODEL } from "@/hooks/useYoloModel";
 
 /** SSR-safe mount detection without useEffect + setState (fixes react-hooks/set-state-in-effect) */
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 function useIsMounted() {
   return useSyncExternalStore(
     emptySubscribe,
@@ -60,13 +61,13 @@ function ModelSelect() {
   return (
     <div className="flex items-center gap-2">
       <Package className="w-3.5 h-3.5 text-slate-400" />
-      <Select value={modelName} onValueChange={setModelName} defaultValue="fft-11-n-best">
+      <Select value={modelName} onValueChange={setModelName} defaultValue={HIGH_SPEED_MODEL}>
         <SelectTrigger className="h-8 w-full md:min-w-[140px] text-[11px] font-bold text-slate-700 bg-slate-50 border-slate-200 font-mono rounded-full">
           <SelectValue placeholder="Select Model" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="fft-11-n-best" className="text-xs font-mono">High Speed</SelectItem>
-          <SelectItem value="fft-11-s-best" className="text-xs font-mono">High Accuracy</SelectItem>
+          <SelectItem value={HIGH_SPEED_MODEL} className="text-xs font-mono">High Speed</SelectItem>
+          <SelectItem value={HIGH_ACCURACY_MODEL} className="text-xs font-mono">High Accuracy</SelectItem>
           {customModels.filter(model => model.url).map((model) => (
             <SelectItem key={model.url} value={model.url} className="text-xs font-mono">
               {model.name}

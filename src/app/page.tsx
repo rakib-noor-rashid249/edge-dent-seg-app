@@ -23,6 +23,7 @@ export default function Home() {
     modelName,
     setModelName,
     config,
+    configRef,
     addCustomModel,
     activeClasses,
   } = useYoloModel();
@@ -64,7 +65,7 @@ export default function Home() {
 
   const handleCameraLoad = () => {
     setSelectedDetectionIdx(null);
-    processCamera(config, workerRef, workerReadyRef);
+    processCamera(configRef, workerRef, workerReadyRef);
   };
 
   const handleCameraToggle = () => {

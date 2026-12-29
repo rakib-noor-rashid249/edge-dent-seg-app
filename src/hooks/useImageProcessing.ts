@@ -194,7 +194,7 @@ export function useImageProcessing() {
    * sending to the worker. The buffer is only reallocated on dimension change.
    */
   const processCamera = (
-    config: Config,
+    configOrRef: Config | MutableRefObject<Config>,
     workerRef: MutableRefObject<Worker | null>,
     workerReadyRef: MutableRefObject<boolean>
   ) => {
@@ -257,6 +257,7 @@ export function useImageProcessing() {
         reusablePixels.set(imageData.data);
 
         // Send copy to worker — transfer the reusable buffer
+        const activeConfig = "current" in configOrRef ? configOrRef.current : configOrRef;
         worker.postMessage(
           {
             type: "run-inference",
@@ -265,7 +266,7 @@ export function useImageProcessing() {
             srcHeight: videoH,
             overlayWidth: videoW,
             overlayHeight: videoH,
-            config,
+            config: activeConfig,
           },
           [reusablePixels.buffer]
         );
